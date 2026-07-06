@@ -5,7 +5,7 @@ A full-featured, lightweight payment gateway similar to Stripe. Supports tokeniz
 ## 🗂️ Folder Structure
 
 ```
-goSnapPay/
+g oSnapPay/
 ├── backend/
 │   ├── src/main/java/com/gosnappay/
 │   │   ├── auth/
@@ -42,6 +42,7 @@ cd backend
 2. **Run Full Stack**
 ```bash
 docker-compose up --build
+```
 ```
 
 3. **Access**
