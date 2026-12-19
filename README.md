@@ -49,6 +49,22 @@ docker-compose up --build
 - API: http://localhost:8080
 - Dashboard: http://localhost:3000
 
+## Frontend Development
+
+The Vue frontend includes authentication, dashboard, card, payment, billing,
+and fraud-check views.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The Vite development server runs at http://localhost:5173 and proxies API
+requests to http://localhost:8080. For the Docker frontend, `docker compose up
+--build` serves it at http://localhost:3000 and proxies `/auth`, `/card`,
+`/payment`, `/billing`, and `/api` requests to the backend container.
+
 ## 🔐 API Endpoints
 
 | Endpoint                 | Method | Role    | Description                      |
@@ -58,6 +74,38 @@ docker-compose up --build
 | /api/card/tokenize       | POST   | User    | Save card token                  |
 | /api/payment/charge      | POST   | User    | Charge tokenized card            |
 | /api/dashboard/stats     | GET    | Admin   | Dashboard metrics                |
+
+## Postman Collection
+
+Import `goSnapPay.postman_collection.json` into Postman. The collection uses
+`http://localhost:8080` as `baseUrl` by default; update that collection variable
+if the API runs elsewhere.
+
+1. Run **Authentication > Register**.
+2. Run **Authentication > Login**. The login test stores the returned JWT in
+   `jwtToken`.
+3. Run **Cards > Tokenize Card**. Its test stores the returned card token in
+   `cardToken`.
+4. Set `subscriptionId` when testing cancel/reactivate.
+
+Protected requests inherit bearer authentication from the collection.
+
+## Database Setup
+
+For a new Docker database, `docker-compose up --build` automatically runs
+`database/init.sql` when the PostgreSQL volume is initialized. The script creates
+the application tables and seed rows.
+
+To apply it manually to an existing database:
+
+```bash
+psql -h localhost -U postgres -d gosnappay -f database/init.sql
+```
+
+Seed login credentials are `testuser` / `test123` and `testadmin` / `test123`.
+Docker Compose initializes the script only when PostgreSQL creates a fresh data
+volume; remove the existing database volume before first setup if you need the
+script to run on an old Docker volume.
 
 ## ⚙️ Features
 - JWT Auth

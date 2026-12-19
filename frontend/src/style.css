@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #172033;
+  background: #eef1f5;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+
+.auth-shell { min-height: 100vh; display: grid; grid-template-columns: 1.08fr .92fr; background: #f8f8f5; }
+.brand-panel { background: #091421; color: white; padding: 54px clamp(32px, 7vw, 110px); display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; }
+.brand-panel::after { content: ''; width: 380px; height: 380px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; position: absolute; right: -240px; bottom: -120px; box-shadow: 0 0 0 70px rgba(255,255,255,.025); }
+.brand-mark { width: 42px; height: 42px; border-radius: 11px; background: #d9ff57; color: #091421; display: grid; place-items: center; font: 700 20px 'Manrope'; margin-bottom: 70px; }
+.brand-panel h1 { font: 700 clamp(46px, 6vw, 78px)/.98 'Manrope'; letter-spacing: -4px; margin: 18px 0 28px; max-width: 720px; }
+.brand-panel h1 em { color: #d9ff57; font-style: normal; }
+.brand-copy { color: #aeb8c7; max-width: 460px; line-height: 1.65; }
+.auth-panel { display: grid; place-items: center; padding: 40px; }
+.auth-card { width: min(420px, 100%); }
+.auth-card h2 { font: 700 38px 'Manrope'; letter-spacing: -1.5px; margin: 12px 0 28px; }
+.eyebrow { font-size: 11px; letter-spacing: .18em; font-weight: 700; color: #78849a; margin: 0; }
+
+.auth-tabs { display: flex; border-bottom: 1px solid #dfe3ea; margin-bottom: 26px; }
+.auth-tabs button { border: 0; background: none; color: #8a93a3; padding: 10px 18px 12px 0; margin-right: 16px; }
+.auth-tabs button.active { color: #172033; border-bottom: 2px solid #172033; }
+
+form { display: grid; gap: 17px; }
+label { display: grid; gap: 8px; color: #596174; font-size: 13px; font-weight: 600; }
+input, select { width: 100%; height: 46px; border: 1px solid #dce0e7; border-radius: 8px; background: white; padding: 0 13px; color: #172033; outline: none; }
+input:focus, select:focus { border-color: #87962f; box-shadow: 0 0 0 3px rgba(217,255,87,.22); }
+
+.primary, .secondary { min-height: 44px; border-radius: 8px; padding: 0 18px; border: 1px solid #172033; font-weight: 700; }
+.primary { background: #172033; color: white; }
+.primary.small { min-height: 38px; font-size: 13px; }
+.primary:disabled { opacity: .55; cursor: not-allowed; }
+.secondary { background: white; color: #172033; }
+.button-row { display: flex; gap: 10px; }
+.text-button { border: 0; background: none; color: #697188; font-weight: 600; }
+
+.app-shell { min-height: 100vh; display: grid; grid-template-columns: 230px 1fr; background: #f4f5f7; }
+.app-shell aside { background: #091421; color: white; padding: 28px 20px; display: flex; flex-direction: column; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Manrope'; }
+.logo .brand-mark { margin: 0; }
+.app-shell nav { display: grid; gap: 5px; margin-top: 48px; }
+.app-shell nav button { text-align: left; border: 0; background: transparent; color: #93a0b3; padding: 12px 14px; border-radius: 7px; }
+.app-shell nav button.active { background: #17283c; color: white; }
+.user-chip { display: flex; gap: 10px; align-items: center; margin-top: auto; border-top: 1px solid #263448; padding-top: 18px; }
+.user-chip > span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #d9ff57; color: #091421; font-weight: 700; }
+.user-chip div { display: grid; }
+.user-chip small { color: #8e9aab; }
+
+.workspace { min-width: 0; }
+.workspace header { height: 86px; background: white; border-bottom: 1px solid #e5e8ed; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(24px, 5vw, 64px); }
+.workspace header h2 { font: 700 24px 'Manrope'; margin: 4px 0 0; }
+.content { padding: 38px clamp(24px, 5vw, 64px); max-width: 1180px; }
+.hero-row { background: #d9ff57; border-radius: 12px; padding: 30px 34px; display: flex; justify-content: space-between; align-items: center; }
+.hero-row h3 { font: 700 30px 'Manrope'; letter-spacing: -1px; margin: 8px 0; }
+.hero-row p:last-child { color: #52601f; margin: 0; }
+.metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 18px; }
+.metric-grid article { background: white; border: 1px solid #e5e8ed; border-radius: 10px; padding: 24px; }
+.metric-grid small { color: #8992a3; letter-spacing: .12em; }
+.metric-grid strong { display: block; font: 700 48px 'Manrope'; margin: 10px 0 2px; }
+.metric-grid p { color: #8992a3; margin: 0; }
+
+.split { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(300px, .8fr); gap: 18px; }
+.panel { background: white; border: 1px solid #e3e6ec; border-radius: 10px; padding: 28px; min-height: 260px; }
+.panel h3 { font: 700 25px 'Manrope'; margin: 8px 0 24px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.token-panel code { display: block; overflow-wrap: anywhere; background: #f2f4f7; padding: 14px; border-radius: 7px; color: #536079; }
+.hint { color: #8992a3; font-size: 13px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f5f6f8; border-radius: 8px; padding: 15px; min-height: 90px; }
+
+.toast { position: fixed; right: 24px; bottom: 24px; background: #172033; color: white; border-left: 4px solid #d9ff57; border-radius: 8px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(9,20,33,.2); z-index: 20; }
+
+@media (max-width: 850px) {
+  .auth-shell { grid-template-columns: 1fr; }
+  .brand-panel { min-height: 300px; padding: 30px; }
+  .brand-mark { margin-bottom: 30px; }
+  .brand-panel h1 { font-size: 48px; }
+  .app-shell { grid-template-columns: 1fr; }
+  .app-shell aside { position: static; }
+  .app-shell nav { grid-template-columns: repeat(5, max-content); overflow-x: auto; margin: 24px 0 10px; }
+  .user-chip { display: none; }
+  .split { grid-template-columns: 1fr; }
+  .metric-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .auth-panel { padding: 30px 22px; }
+  .brand-panel h1 { letter-spacing: -2px; }
+  .workspace header { padding: 0 20px; }
+  .content { padding: 24px 20px; }
+  .hero-row { align-items: flex-start; flex-direction: column; gap: 18px; }
+  .metric-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+}

@@ -23,7 +23,7 @@ public class BillingController {
     }
 
     @PutMapping("/cancel/{id}")
-    public ResponseEntity<?> cancelSubscription(@PathVariable Long id) {
+    public ResponseEntity<?> cancelSubscription(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.ok(billingService.unsubscribe(id));
         } catch (Exception e) {
@@ -32,7 +32,7 @@ public class BillingController {
     }
 
     @PutMapping("/reactivate/{id}")
-    public ResponseEntity<?> reactivateSubscription(@PathVariable Long id) {
+    public ResponseEntity<?> reactivateSubscription(@PathVariable("id") Long id) {
         try {
             return ResponseEntity.ok(billingService.reactivateSubscription(id));
         } catch (Exception e) {
