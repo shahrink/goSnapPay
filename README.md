@@ -93,23 +93,23 @@ Protected requests inherit bearer authentication from the collection.
 ## Database Setup
 
 For a new Docker database, `docker-compose up --build` automatically runs
-`database/init.sql` when the PostgreSQL volume is initialized. The script creates
+`database/mysql-init.sql` when the MySQL volume is initialized. The script creates
 the application tables and seed rows.
 
 To apply it manually to an existing database:
 
 ```bash
-psql -h localhost -U postgres -d gosnappay -f database/init.sql
+"C:\Program Files\MySQL\MySQL Server 26.10\bin\mysql.exe" -u root -p -e "source D:/develop/goSnapPay/database/mysql-init.sql"
 ```
 
 Seed login credentials are `testuser` / `test123` and `testadmin` / `test123`.
-Docker Compose initializes the script only when PostgreSQL creates a fresh data
-volume; remove the existing database volume before first setup if you need the
-script to run on an old Docker volume.
+Docker Compose initializes the script only when MySQL creates a fresh data
+volume; remove the existing `gosnappay_mysql` volume before first setup if you need
+the script to run on an old Docker volume.
 
 ## ⚙️ Features
 - JWT Auth
-- PostgreSQL + RabbitMQ
+- MySQL + RabbitMQ
 - AES(Advance Encryption System - AES256) Encrypted Card Tokens
 - Role-based access (USER/ADMIN)
 - Vue.js Real-time Dashboard
